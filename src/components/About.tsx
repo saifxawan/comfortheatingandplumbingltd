@@ -6,7 +6,7 @@ import { CheckCircle2, Shield, Sparkles } from "lucide-react";
 
 export default function About() {
   const highlights = [
-    "Domestic & Commercial Services",
+    "Domestic Services",
     "Quality Local Workmanship",
     "Honest Upfront Pricing",
     "Reliable Heating & Plumbing",
@@ -29,7 +29,7 @@ export default function About() {
             </h2>
 
             <p className="text-xs sm:text-base lg:text-lg text-brand-slate leading-relaxed font-normal">
-              We help homeowners and businesses with heating, plumbing and gas services across the local area. Whether it&apos;s a new boiler, a leaking pipe or a complete heating installation, we&apos;re here to get the job done properly.
+              We help homeowners with heating, plumbing and gas services across the local area. Whether it&apos;s a new boiler, a leaking pipe or a complete heating installation, we&apos;re here to get the job done properly.
             </p>
 
             {/* Responsive Bullet Cards Grid (2-cols on mobile) */}

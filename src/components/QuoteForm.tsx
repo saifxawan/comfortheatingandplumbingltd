@@ -214,9 +214,8 @@ export default function QuoteForm({ initialService = "", onSuccess }: QuoteFormP
                 <option value="Boiler Repairs">Boiler Repairs</option>
                 <option value="Plumbing">Plumbing Repairs & Services</option>
                 <option value="Gas Services">Gas Services</option>
-                <option value="Bathrooms">Bathroom Plumbing</option>
-                <option value="Underfloor Heating">Underfloor Heating</option>
-                <option value="Hot Water Systems">Hot Water Systems</option>
+                <option value="Gas Cooker Installation">Gas Cooker Installation</option>
+                <option value="Gas Fire Installation">Gas Fire Installation</option>
                 <option value="Emergency Repairs">Emergency Repairs</option>
                 <option value="Other Service">Other Enquiry</option>
               </select>
@@ -235,7 +234,6 @@ export default function QuoteForm({ initialService = "", onSuccess }: QuoteFormP
                 className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-brand-deepNavy text-base sm:text-sm focus:border-brand-copper focus:ring-1 focus:ring-brand-copper focus:outline-none min-h-[48px]"
               >
                 <option value="Domestic">Home / Domestic</option>
-                <option value="Commercial">Business / Commercial</option>
                 <option value="Landlord / Letting">Landlord / Rental Property</option>
               </select>
             </div>

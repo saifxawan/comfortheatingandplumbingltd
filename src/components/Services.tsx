@@ -26,17 +26,22 @@ export default function Services({ onOpenQuoteModal }: ServicesProps) {
 
   const getServiceImage = (id: string) => {
     switch (id) {
-      case "heating":
-        return "/hero_uk_heating_interior.png";
-      case "gas":
-      case "boiler":
-        return "/modern_boiler_installation.png";
-      case "underfloor-heating":
-        return "/underfloor_heating_installation.png";
-      case "bathroom":
-        return "/luxury_bathroom_plumbing.png";
+      case "boiler-installation":
+        return "/service_boiler_installation.png";
+      case "boiler-repairs":
+        return "/service_boiler_repairs.png";
+      case "plumbing":
+        return "/service_plumbing.png";
+      case "gas-services":
+        return "/service_gas_services.png";
+      case "gas-cookers-installation":
+        return "/service_gas_cooker_installation.png";
+      case "gas-fire-installation":
+        return "/service_gas_fire_installation.png";
+      case "emergency-repairs":
+        return "/service_emergency_repairs.png";
       default:
-        return "/hero_uk_heating_interior.png";
+        return "/service_boiler_installation.png";
     }
   };
 
@@ -53,12 +58,12 @@ export default function Services({ onOpenQuoteModal }: ServicesProps) {
             Heating, Plumbing & <span className="text-brand-copper">Gas Services</span>
           </h2>
           <p className="text-xs sm:text-base lg:text-lg text-brand-slate mt-4">
-            Reliable heating, plumbing and gas solutions for homes and businesses across the local area.
+            Reliable heating, plumbing and gas solutions for local homes across the area.
           </p>
         </div>
 
         {/* Responsive Services Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {primaryServices.map((service) => (
             <div
               key={service.id}

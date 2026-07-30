@@ -121,7 +121,7 @@ export default function Service3DExplorer() {
       icon: <Droplets className="w-5 h-5" />,
       color: "text-electric",
       border: "border-electric/50",
-      desc: "High-pressure water distribution, acoustic leak isolation, and heavy-duty pipework engineering for domestic and commercial builds.",
+      desc: "High-pressure water distribution, acoustic leak isolation, and heavy-duty pipework engineering for domestic properties.",
     },
     {
       id: "gas",
@@ -129,7 +129,7 @@ export default function Service3DExplorer() {
       icon: <ShieldAlert className="w-5 h-5" />,
       color: "text-amber-600",
       border: "border-amber-500/50",
-      desc: "Strictly compliant gas safety testing, pressure regulation, commercial meter fitting, and certified gas network connections.",
+      desc: "Strictly compliant gas safety testing, pressure regulation, gas meter fitting, and certified network connections.",
     },
     {
       id: "hotwater",

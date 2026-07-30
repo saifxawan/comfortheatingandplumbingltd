@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ShieldCheck, Clock, Building2, Flame, MapPin } from "lucide-react";
+import { ShieldCheck, Clock, Home, Flame, MapPin } from "lucide-react";
 
 export default function TrustBar() {
   const trustIndicators = [
@@ -21,9 +21,9 @@ export default function TrustBar() {
       subtitle: "Safe Gas Services",
     },
     {
-      icon: <Building2 className="w-4 h-4 sm:w-5 sm:h-5 text-brand-copper" />,
-      title: "Domestic & Commercial",
-      subtitle: "Homes & Businesses",
+      icon: <Home className="w-4 h-4 sm:w-5 sm:h-5 text-brand-copper" />,
+      title: "Domestic Services",
+      subtitle: "Residential Homes",
     },
     {
       icon: <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-brand-copper" />,

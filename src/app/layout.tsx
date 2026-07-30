@@ -20,7 +20,7 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   title: "Comfort Heating and Plumbing Ltd | Heating, Plumbing & Gas Services You Can Trust",
   description:
-    "Reliable heating, plumbing and gas services for homes and businesses. Quality workmanship, honest advice and friendly local service.",
+    "Reliable heating, plumbing and gas services for local homes. Quality workmanship, honest advice and friendly local service.",
   keywords: [
     "Comfort Heating and Plumbing Ltd",
     "Heating Services",
@@ -28,14 +28,14 @@ export const metadata: Metadata = {
     "Gas Services",
     "Boiler Installation",
     "Boiler Repairs",
-    "Underfloor Heating",
+    "Domestic Heating",
   ],
   authors: [{ name: "Comfort Heating and Plumbing Ltd" }],
   metadataBase: new URL("https://www.comfortheatingandplumbing.co.uk"),
   openGraph: {
     title: "Comfort Heating and Plumbing Ltd | Heating, Plumbing & Gas Services You Can Trust",
     description:
-      "Reliable heating, plumbing and gas services for homes and businesses. Quality workmanship, honest advice and friendly local service.",
+      "Reliable heating, plumbing and gas services for local homes. Quality workmanship, honest advice and friendly local service.",
     url: "https://www.comfortheatingandplumbing.co.uk",
     siteName: "Comfort Heating and Plumbing Ltd",
     images: [

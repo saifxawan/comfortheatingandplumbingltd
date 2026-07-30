@@ -13,11 +13,11 @@ export default function FAQ() {
     },
     {
       question: "What areas do you cover?",
-      answer: "We cover London and surrounding local areas for both domestic and commercial clients.",
+      answer: "We cover London and surrounding local areas for domestic clients.",
     },
     {
-      question: "Do you work on commercial properties?",
-      answer: "Yes, we work on both domestic homes and commercial properties.",
+      question: "What properties do you work on?",
+      answer: "We specialize in residential homes, flats and domestic properties of all sizes.",
     },
     {
       question: "Can I contact you on WhatsApp?",

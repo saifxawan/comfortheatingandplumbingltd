@@ -59,7 +59,7 @@ export async function POST(req: Request) {
 
     const data = parseResult.data;
 
-    // Log processed quote request securely (ready for email/CRM integration)
+    // Log processed quote request securely
     console.log("[QUOTE ENQUIRY PROCESSED]:", {
       name: data.fullName,
       email: data.email,
@@ -68,6 +68,31 @@ export async function POST(req: Request) {
       postcode: data.postcode,
       timestamp: new Date().toISOString(),
     });
+
+    // Send payload to Google Sheets Webhook if configured
+    const googleSheetWebhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
+    if (googleSheetWebhookUrl) {
+      try {
+        await fetch(googleSheetWebhookUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            timestamp: new Date().toLocaleString("en-GB", { timeZone: "Europe/London" }),
+            fullName: data.fullName,
+            phone: data.phone,
+            email: data.email,
+            postcode: data.postcode,
+            serviceRequired: data.serviceRequired,
+            propertyType: data.propertyType,
+            preferredDate: data.preferredDate || "N/A",
+            message: data.message || "N/A",
+          }),
+        });
+      } catch (sheetErr) {
+        console.error("Google Sheets Webhook Error:", sheetErr);
+        // Continue and return success even if external webhook has a minor delay
+      }
+    }
 
     return NextResponse.json(
       {

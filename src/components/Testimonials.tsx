@@ -17,11 +17,11 @@ export default function Testimonials() {
     {
       id: 2,
       name: "Mark Taylor",
-      role: "Business Owner, London",
+      role: "Homeowner, London",
       rating: 5,
       date: "Recent Job",
       text: "Excellent response time for our emergency plumbing leak. They arrived promptly, fixed the issue properly and charged a fair price.",
-      source: "Verified Commercial Client",
+      source: "Verified Homeowner",
     },
     {
       id: 3,

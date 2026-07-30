@@ -34,7 +34,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
 
             {/* Supporting Copy */}
             <p className="text-xs sm:text-base lg:text-lg text-brand-slate leading-relaxed font-normal max-w-xl">
-              Reliable heating, plumbing and gas services for homes and businesses. Quality workmanship, honest advice and friendly local service.
+              Reliable heating, plumbing and gas services for local homes. Quality workmanship, honest advice and friendly local service.
             </p>
 
             {/* Responsive CTA Buttons */}
@@ -76,7 +76,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
               </div>
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-brand-copper flex-shrink-0" />
-                <span>Home & Business</span>
+                <span>Domestic Services</span>
               </div>
               <div className="flex items-center gap-1.5 col-span-2 sm:col-span-1">
                 <CheckCircle2 className="w-3.5 h-3.5 text-brand-copper flex-shrink-0" />
@@ -102,7 +102,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                 <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-4 sm:right-4 bg-white/95 backdrop-blur-md p-2.5 sm:p-4 rounded-lg border border-slate-200 shadow-md">
                   <div className="text-[10px] sm:text-xs font-mono font-bold text-brand-copper uppercase">QUALITY WORKMANSHIP</div>
                   <div className="text-[11px] sm:text-xs text-brand-deepNavy font-medium mt-0.5 leading-snug">
-                    Heating, plumbing and gas services for local homes & businesses
+                    Heating, plumbing and gas services for local homes
                   </div>
                 </div>
               </div>

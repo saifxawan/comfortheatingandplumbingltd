@@ -25,7 +25,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-md">
-              Professional heating, plumbing and gas services for homes and businesses.
+              Professional heating, plumbing and gas services for local homes.
             </p>
 
             <div className="flex items-center gap-3 pt-1">

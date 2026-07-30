@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ShieldCheck, Clock, Award, Building2, HeartHandshake, MapPin } from "lucide-react";
+import { ShieldCheck, Clock, Award, Home, HeartHandshake, MapPin } from "lucide-react";
 
 export default function WhyChooseUs() {
   const pillars = [
@@ -22,8 +22,8 @@ export default function WhyChooseUs() {
       title: "Friendly Team",
     },
     {
-      icon: <Building2 className="w-6 h-6 text-brand-copper" />,
-      title: "Domestic & Commercial",
+      icon: <Home className="w-6 h-6 text-brand-copper" />,
+      title: "Domestic Services",
     },
     {
       icon: <MapPin className="w-6 h-6 text-brand-copper" />,
