@@ -90,7 +90,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
             <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-white p-2 sm:p-3 shadow-elevated">
               <div className="relative h-[200px] sm:h-[360px] lg:h-[460px] w-full rounded-xl overflow-hidden bg-slate-100">
                 <Image
-                  src="/hero_uk_heating_interior.png"
+                  src="/hero_uk_heating_interior.webp"
                   alt="Quality heating and plumbing installations"
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"

@@ -63,7 +63,7 @@ export default function About() {
             <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-white p-2 sm:p-3 shadow-elevated">
               <div className="relative h-[200px] sm:h-[380px] lg:h-[440px] w-full rounded-xl overflow-hidden bg-slate-100">
                 <Image
-                  src="/modern_boiler_installation.png"
+                  src="/modern_boiler_installation.webp"
                   alt="Quality Boiler Installation"
                   fill
                   sizes="(max-width: 768px) 100vw, 600px"

@@ -27,21 +27,21 @@ export default function Services({ onOpenQuoteModal }: ServicesProps) {
   const getServiceImage = (id: string) => {
     switch (id) {
       case "boiler-installation":
-        return "/service_boiler_installation.png";
+        return "/service_boiler_installation.webp";
       case "boiler-repairs":
-        return "/service_boiler_repairs.png";
+        return "/service_boiler_repairs.webp";
       case "plumbing":
-        return "/service_plumbing.png";
+        return "/service_plumbing.webp";
       case "gas-services":
-        return "/service_gas_services.png";
+        return "/service_gas_services.webp";
       case "gas-cookers-installation":
-        return "/service_gas_cooker_installation.png";
+        return "/service_gas_cooker_installation.webp";
       case "gas-fire-installation":
-        return "/service_gas_fire_installation.png";
+        return "/service_gas_fire_installation.webp";
       case "emergency-repairs":
-        return "/service_emergency_repairs.png";
+        return "/service_emergency_repairs.webp";
       default:
-        return "/service_boiler_installation.png";
+        return "/service_boiler_installation.webp";
     }
   };
 

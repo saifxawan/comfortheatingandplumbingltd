@@ -90,7 +90,7 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
         <Link href="#home" className="flex items-center group py-1" aria-label="Comfort Heating and Plumbing Ltd Home">
           <div className="relative flex items-center">
             <Image
-              src="/company_logo.png"
+              src="/company_logo.webp"
               alt="Comfort Heating and Plumbing Ltd Logo"
               width={220}
               height={65}

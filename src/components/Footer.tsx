@@ -16,7 +16,7 @@ export default function Footer() {
           <div className="sm:col-span-2 space-y-4">
             <Link href="#home" className="inline-block py-1" aria-label="Comfort Heating and Plumbing Ltd Logo">
               <Image
-                src="/company_logo.png"
+                src="/company_logo.webp"
                 alt="Comfort Heating and Plumbing Ltd Logo"
                 width={220}
                 height={70}
