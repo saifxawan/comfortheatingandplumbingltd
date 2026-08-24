@@ -69,35 +69,78 @@ export async function POST(req: Request) {
       timestamp: new Date().toISOString(),
     });
 
-    // Send payload to Google Sheets Webhook if configured
+    const formattedTimestamp = new Date().toLocaleString("en-GB", { timeZone: "Europe/London" });
+
+    const payload = {
+      timestamp: formattedTimestamp,
+      fullName: data.fullName,
+      phone: data.phone,
+      email: data.email,
+      postcode: data.postcode,
+      serviceRequired: data.serviceRequired,
+      propertyType: data.propertyType,
+      preferredDate: data.preferredDate || "N/A",
+      message: data.message || "N/A",
+    };
+
+    // 1. Send payload to Google Sheets Webhook (Apps Script handles Google Sheet append & Email notification)
     const googleSheetWebhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
     if (googleSheetWebhookUrl) {
       try {
         await fetch(googleSheetWebhookUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            timestamp: new Date().toLocaleString("en-GB", { timeZone: "Europe/London" }),
-            fullName: data.fullName,
-            phone: data.phone,
-            email: data.email,
-            postcode: data.postcode,
-            serviceRequired: data.serviceRequired,
-            propertyType: data.propertyType,
-            preferredDate: data.preferredDate || "N/A",
-            message: data.message || "N/A",
-          }),
+          body: JSON.stringify(payload),
         });
       } catch (sheetErr) {
         console.error("Google Sheets Webhook Error:", sheetErr);
-        // Continue and return success even if external webhook has a minor delay
       }
     }
+
+    // 2. WhatsApp Webhook (Optional API integration e.g. CallMeBot, Twilio, Green API)
+    const whatsappWebhookUrl = process.env.WHATSAPP_WEBHOOK_URL;
+    if (whatsappWebhookUrl) {
+      try {
+        await fetch(whatsappWebhookUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+      } catch (waErr) {
+        console.error("WhatsApp Webhook Error:", waErr);
+      }
+    }
+
+    // Clean, high-visibility WhatsApp lead notification template (No emoji rendering artifacts)
+    const preferredDateText = data.preferredDate ? data.preferredDate : "Flexible / As soon as possible";
+    const enquiryMessageText = data.message && data.message.trim().length > 0 ? `"${data.message.trim()}"` : "No additional notes provided.";
+
+    const whatsappMessage = 
+      `*COMFORT HEATING & PLUMBING LTD*\n` +
+      `*New Website Enquiry*\n` +
+      `───────────────────────\n` +
+      `• *Customer:* ${data.fullName}\n` +
+      `• *Phone:* ${data.phone}\n` +
+      `• *Email:* ${data.email}\n` +
+      `• *Postcode:* ${data.postcode}\n` +
+      `───────────────────────\n` +
+      `• *Service:* ${data.serviceRequired}\n` +
+      `• *Property:* ${data.propertyType}\n` +
+      `• *Availability:* ${preferredDateText}\n` +
+      `───────────────────────\n` +
+      `• *Customer Request:*\n` +
+      `${enquiryMessageText}\n` +
+      `───────────────────────\n` +
+      `• *Received:* ${formattedTimestamp}`;
+
+    const businessWhatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "447716453204";
+    const whatsappUrl = `https://wa.me/${businessWhatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(whatsappMessage)}`;
 
     return NextResponse.json(
       {
         success: true,
         message: "Thank you! Your quote request has been received. Our team will contact you shortly.",
+        whatsappUrl: whatsappUrl,
       },
       { status: 200 }
     );
@@ -109,3 +152,4 @@ export async function POST(req: Request) {
     );
   }
 }
+

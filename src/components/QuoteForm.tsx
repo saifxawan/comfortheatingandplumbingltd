@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Send, CheckCircle2, AlertCircle, ShieldCheck, Upload, Lock } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle, ShieldCheck, Upload, Lock, MessageCircle } from "lucide-react";
 import Link from "next/link";
 
 interface QuoteFormProps {
@@ -25,6 +25,7 @@ export default function QuoteForm({ initialService = "", onSuccess }: QuoteFormP
 
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [whatsappUrl, setWhatsappUrl] = useState<string>("");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -68,6 +69,9 @@ export default function QuoteForm({ initialService = "", onSuccess }: QuoteFormP
 
       if (res.ok && data.success) {
         setStatus("success");
+        if (data.whatsappUrl) {
+          setWhatsappUrl(data.whatsappUrl);
+        }
         if (onSuccess) onSuccess();
       } else {
         setStatus("error");
@@ -80,40 +84,58 @@ export default function QuoteForm({ initialService = "", onSuccess }: QuoteFormP
   };
 
   return (
-    <div className="w-full rounded-2xl sm:rounded-3xl bg-white p-5 sm:p-8 lg:p-10 border border-slate-200 shadow-elevated relative overflow-hidden">
+    <div className="w-full rounded-2xl sm:rounded-3xl bg-white p-4 sm:p-7 lg:p-9 border border-slate-200 shadow-elevated relative overflow-hidden">
       
       {/* Header */}
-      <div className="mb-6 sm:mb-8">
-        <div className="flex items-center gap-2 text-xs font-mono text-brand-copper font-semibold uppercase tracking-widest mb-2">
+      <div className="mb-5 sm:mb-7 pr-8 sm:pr-12">
+        <div className="flex items-center gap-2 text-xs font-mono text-brand-copper font-semibold uppercase tracking-widest mb-1.5">
           <ShieldCheck className="w-4 h-4 text-brand-copper flex-shrink-0" />
           <span>Free Quote</span>
         </div>
         <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-brand-deepNavy font-display">
           Get a <span className="text-brand-copper">Free Quote</span>
         </h3>
-        <p className="text-xs sm:text-sm text-brand-slate mt-1.5">
+        <p className="text-xs sm:text-sm text-brand-slate mt-1">
           Fill in your details below and we&apos;ll get back to you with a free quote.
         </p>
       </div>
 
       {status === "success" ? (
-        <div className="p-6 sm:p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-4 animate-fadeIn">
+        <div className="p-5 sm:p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-4 animate-fadeIn">
           <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-7 h-7 sm:w-8 sm:h-8" />
           </div>
-          <h4 className="text-lg sm:text-xl font-bold text-brand-deepNavy font-display">Quote Request Received</h4>
+          <h4 className="text-lg sm:text-xl font-bold text-brand-deepNavy font-display">Quote Request Sent!</h4>
           <p className="text-xs sm:text-sm text-slate-700 max-w-md mx-auto leading-relaxed">
-            Thank you for contacting Comfort Heating and Plumbing Ltd. We will get back to you shortly.
+            Thank you, <span className="font-semibold">{formData.fullName}</span>! Your quote details have been submitted and sent to our team via Email and Google Sheets.
           </p>
-          <button
-            onClick={() => setStatus("idle")}
-            className="px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-emerald-600 hover:bg-emerald-700 shadow-md min-h-[44px]"
-          >
-            Send Another Enquiry
-          </button>
+
+          {/* Action Buttons */}
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+            {whatsappUrl && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-emerald-600 hover:bg-emerald-700 shadow-md min-h-[44px] flex items-center justify-center gap-2 transition-transform hover:scale-[1.02]"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Send to WhatsApp Now</span>
+              </a>
+            )}
+            <button
+              onClick={() => {
+                setStatus("idle");
+                setWhatsappUrl("");
+              }}
+              className="w-full sm:w-auto px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-slate-700 bg-slate-200 hover:bg-slate-300 min-h-[44px]"
+            >
+              Send Another Enquiry
+            </button>
+          </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-5">
           {/* Honeypot */}
           <input
             type="text"

@@ -21,10 +21,24 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
           {/* LEFT SIDE: Headline & CTAs */}
           <div className="lg:col-span-6 space-y-4 sm:space-y-6 text-left">
             
-            {/* Small Premium Eyebrow */}
-            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-md bg-brand-ivory border border-slate-200 text-brand-copper text-[11px] sm:text-xs font-mono tracking-wider uppercase font-semibold shadow-xs">
-              <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-copper flex-shrink-0" />
-              <span className="truncate">Comfort Heating & Plumbing Ltd</span>
+            {/* Small Premium Eyebrow & Gas Safe Register Logo Badge */}
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-md bg-brand-ivory border border-slate-200 text-brand-copper text-[11px] sm:text-xs font-mono tracking-wider uppercase font-semibold shadow-xs">
+                <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-copper flex-shrink-0" />
+                <span className="truncate">Comfort Heating & Plumbing Ltd</span>
+              </div>
+
+              {/* Official Gas Safe Register Vector Badge */}
+              <div className="inline-flex items-center px-2 py-1 rounded-md bg-white border border-slate-200 shadow-xs hover:scale-105 transition-transform" title="Gas Safe Register Certified">
+                <div className="relative w-11 h-9 sm:w-14 sm:h-11 flex-shrink-0">
+                  <Image
+                    src="/gas_safe_register.svg"
+                    alt="Gas Safe Register Logo"
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+              </div>
             </div>
 
             {/* Main Editorial Headline with Fluid Typography */}

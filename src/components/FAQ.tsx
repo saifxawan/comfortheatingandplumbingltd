@@ -13,7 +13,7 @@ export default function FAQ() {
     },
     {
       question: "What areas do you cover?",
-      answer: "We cover London and surrounding local areas for domestic clients.",
+      answer: "We proudly cover Peterborough, Cambridgeshire, and all surrounding local areas for domestic clients.",
     },
     {
       question: "What properties do you work on?",

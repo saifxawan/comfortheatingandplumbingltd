@@ -8,7 +8,7 @@ export default function Testimonials() {
     {
       id: 1,
       name: "Sarah Jenkins",
-      role: "Homeowner, Kensington",
+      role: "Homeowner, Peterborough",
       rating: 5,
       date: "Recent Job",
       text: "Comfort Heating and Plumbing installed our new boiler cleanly and quickly. They gave honest advice and explained how to use the controls. Very friendly local service.",
@@ -17,7 +17,7 @@ export default function Testimonials() {
     {
       id: 2,
       name: "Mark Taylor",
-      role: "Homeowner, London",
+      role: "Homeowner, Cambridgeshire",
       rating: 5,
       date: "Recent Job",
       text: "Excellent response time for our emergency plumbing leak. They arrived promptly, fixed the issue properly and charged a fair price.",
@@ -26,10 +26,10 @@ export default function Testimonials() {
     {
       id: 3,
       name: "David Evans",
-      role: "Homeowner, Surrey",
+      role: "Homeowner, Huntingdon",
       rating: 5,
       date: "Recent Job",
-      text: "Great work on our bathroom plumbing and underfloor heating. Reliable, polite and everything was finished to a high standard.",
+      text: "Great work on our bathroom plumbing installation. Reliable, polite and everything was finished to a high standard.",
       source: "Verified Customer",
     },
   ];

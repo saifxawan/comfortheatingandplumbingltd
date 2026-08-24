@@ -103,7 +103,7 @@ const schemaOrgData = {
       "@type": "Plumber",
       name: siteConfig.name,
       telephone: siteConfig.phone.raw,
-      areaServed: "Greater London & Home Counties, UK",
+      areaServed: "Peterborough, Cambridgeshire & Surrounding Areas, UK",
     },
   ],
 };

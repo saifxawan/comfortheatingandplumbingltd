@@ -65,14 +65,19 @@ export default function Home() {
 
       {/* Global Quote Request Modal Overlay */}
       {quoteModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-brand-deepNavy/70 backdrop-blur-md animate-fadeIn overflow-y-auto">
-          <div className="relative w-full max-w-2xl my-8">
+        <div
+          className="fixed inset-0 z-50 overflow-y-auto bg-brand-deepNavy/75 backdrop-blur-md p-3 sm:p-6 flex justify-center items-start animate-fadeIn"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setQuoteModalOpen(false);
+          }}
+        >
+          <div className="relative w-full max-w-2xl my-4 sm:my-8 bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
             <button
               onClick={() => setQuoteModalOpen(false)}
-              className="absolute -top-4 -right-4 z-20 p-2.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-slate-900 shadow-xl"
+              className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 z-20 p-2 sm:p-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 transition-colors border border-slate-200 shadow-xs"
               aria-label="Close quote modal"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
             <QuoteForm
               initialService={modalService}

@@ -162,40 +162,65 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile Menu Slide-Over Drawer */}
+      {/* Mobile Backdrop */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 top-[60px] z-40 bg-brand-deepNavy/40 backdrop-blur-sm flex flex-col justify-start">
-          <div className="w-full bg-white border-b border-slate-200 py-6 px-5 sm:px-8 shadow-2xl max-h-[85vh] overflow-y-auto">
-            <nav className="flex flex-col space-y-2" aria-label="Mobile Navigation Drawer">
-              {navLinks.map((link) => (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between p-3.5 rounded-xl text-base font-semibold text-brand-deepNavy hover:bg-slate-50 border border-transparent hover:border-slate-200 min-h-[48px]"
-                >
-                  <span>{link.name}</span>
-                  <ChevronRight className="w-4 h-4 text-slate-400" />
-                </a>
-              ))}
+        <div
+          className="lg:hidden fixed inset-0 top-0 z-40 bg-brand-deepNavy/50 backdrop-blur-xs transition-opacity duration-200"
+          onClick={() => setMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
 
-              <div className="pt-5 mt-2 border-t border-slate-200 flex flex-col gap-3">
+      {/* Mobile Menu Dropdown Drawer */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden absolute top-full left-0 right-0 z-50 bg-white border-b border-slate-200 shadow-2xl transition-all duration-200">
+          <div className="max-h-[calc(100vh-80px)] overflow-y-auto py-5 px-5 sm:px-8 space-y-4">
+            <nav className="flex flex-col space-y-1.5" aria-label="Mobile Navigation Drawer">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center justify-between p-3.5 rounded-xl text-base font-semibold transition-colors min-h-[48px] ${
+                      isActive
+                        ? "bg-brand-copper/10 text-brand-copper font-bold"
+                        : "text-brand-deepNavy hover:bg-slate-50 border border-transparent hover:border-slate-200"
+                    }`}
+                  >
+                    <span>{link.name}</span>
+                    <ChevronRight className={`w-4 h-4 ${isActive ? "text-brand-copper" : "text-slate-400"}`} />
+                  </a>
+                );
+              })}
+
+              <div className="pt-4 mt-2 border-t border-slate-200 flex flex-col gap-3">
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
                     onOpenQuoteModal();
                   }}
-                  className="w-full py-3.5 rounded-xl text-center text-sm font-bold tracking-wider uppercase text-white bg-brand-copper shadow-md min-h-[48px] flex items-center justify-center"
+                  className="w-full py-3.5 rounded-xl text-center text-sm font-bold tracking-wider uppercase text-white bg-brand-copper hover:bg-brand-copperDark shadow-md min-h-[48px] flex items-center justify-center transition-colors"
                 >
                   Get a Free Quote
                 </button>
+
+                <a
+                  href={siteConfig.phone.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full py-3.5 rounded-xl text-center text-sm font-bold text-brand-deepNavy bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center gap-2 min-h-[48px] transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-brand-copper" />
+                  <span>Call {siteConfig.phone.display}</span>
+                </a>
 
                 <a
                   href={siteConfig.whatsapp.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-3.5 rounded-xl text-center text-sm font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 flex items-center justify-center gap-2 min-h-[48px]"
+                  className="w-full py-3.5 rounded-xl text-center text-sm font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 flex items-center justify-center gap-2 min-h-[48px] transition-colors"
                 >
                   WhatsApp Us
                 </a>
