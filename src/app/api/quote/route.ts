@@ -84,14 +84,20 @@ export async function POST(req: Request) {
     };
 
     // 1. Send payload to Google Sheets Webhook (Apps Script handles Google Sheet append & Email notification)
-    const googleSheetWebhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
+    const googleSheetWebhookUrl =
+      process.env.GOOGLE_SHEETS_WEBHOOK_URL ||
+      "https://script.google.com/macros/s/AKfycbzHmpaepDAVcXS0BK2oNHErppwLWyt-_3H-2hIOYWTPXAjo9dpfr5zBOzJTX17FSljOJw/exec";
+
     if (googleSheetWebhookUrl) {
       try {
-        await fetch(googleSheetWebhookUrl, {
+        const sheetRes = await fetch(googleSheetWebhookUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
+          redirect: "follow",
         });
+        const sheetResText = await sheetRes.text();
+        console.log("[GOOGLE SHEETS WEBHOOK RESPONSE]:", sheetRes.status, sheetResText);
       } catch (sheetErr) {
         console.error("Google Sheets Webhook Error:", sheetErr);
       }
