@@ -19,16 +19,36 @@ export default function CookieConsent() {
     marketing: false,
   });
 
+  const updateGtagConsent = (prefs: CookieSettings) => {
+    if (typeof window !== "undefined" && typeof (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag === "function") {
+      (window as unknown as { gtag: (...args: unknown[]) => void }).gtag("consent", "update", {
+        analytics_storage: prefs.analytics ? "granted" : "denied",
+        ad_storage: prefs.marketing ? "granted" : "denied",
+        ad_user_data: prefs.marketing ? "granted" : "denied",
+        ad_personalization: prefs.marketing ? "granted" : "denied",
+      });
+    }
+  };
+
   useEffect(() => {
     const saved = localStorage.getItem("comfort_cookie_consent");
     if (!saved) {
       setShowBanner(true);
+    } else {
+      try {
+        const parsed: CookieSettings = JSON.parse(saved);
+        setSettings(parsed);
+        updateGtagConsent(parsed);
+      } catch {
+        setShowBanner(true);
+      }
     }
   }, []);
 
   const acceptAll = () => {
     const allOn: CookieSettings = { necessary: true, analytics: true, marketing: true };
     localStorage.setItem("comfort_cookie_consent", JSON.stringify(allOn));
+    updateGtagConsent(allOn);
     setShowBanner(false);
     setShowPreferences(false);
   };
@@ -36,12 +56,14 @@ export default function CookieConsent() {
   const rejectNonEssential = () => {
     const onlyNecessary: CookieSettings = { necessary: true, analytics: false, marketing: false };
     localStorage.setItem("comfort_cookie_consent", JSON.stringify(onlyNecessary));
+    updateGtagConsent(onlyNecessary);
     setShowBanner(false);
     setShowPreferences(false);
   };
 
   const saveCustom = () => {
     localStorage.setItem("comfort_cookie_consent", JSON.stringify(settings));
+    updateGtagConsent(settings);
     setShowBanner(false);
     setShowPreferences(false);
   };
